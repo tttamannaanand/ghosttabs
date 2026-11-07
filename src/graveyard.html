@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graveyard · Ghost Tabs</title>
+<link rel="icon" href="../icons/32.png">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="graveyard.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main>
+  <header class="hero">
+    <div id="bigGhost" class="bob"></div>
+    <div>
+      <h1>The Graveyard</h1>
+      <p class="muted">Every tab you stopped looking at rests here. One click brings it back.</p>
+    </div>
+  </header>
+
+  <section id="welcome" class="welcome" hidden>
+    <h2>Welcome to Ghost Tabs 👻</h2>
+    <ol>
+      <li>Tabs you don't look at slowly <b>fade</b>: their icon goes grey and see-through in three steps.</li>
+      <li>After a while they become <b>ghosts</b>: saved here and closed, so Chrome gets its memory back.</li>
+      <li>Looking at a fading tab brings it straight back to life. Pinned tabs, tabs playing sound and protected tabs never fade.</li>
+    </ol>
+    <p class="muted">Change the timings in the toolbar popup. Shortcut: <kbd>⌥</kbd><kbd>⇧</kbd><kbd>G</kbd> ghosts the current tab.</p>
+  </section>
+
+  <section class="stats" id="stats" aria-live="polite"></section>
+
+  <section id="grief" class="grief" hidden>
+    <h2>Unfinished business</h2>
+    <ul id="griefList"></ul>
+  </section>
+
+  <section class="list">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search ghosts by title or site" aria-label="Search ghosts">
+      <button id="restoreToday" class="btn">Restore today's ghosts</button>
+    </div>
+    <div id="groups"></div>
+    <div id="empty" class="empty" hidden>
+      <div id="emptyGhost"></div>
+      <p>No ghosts yet. Ignore a tab for a while and it'll drift in here.</p>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="graveyard.js"></script>
+</body>
+</html>

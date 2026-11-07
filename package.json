@@ -1,0 +1,6 @@
+{
+  "name": "ghost-tabs",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Tabs",
+  "version": "1.0.0",
+  "description": "Tabs you ignore slowly fade, then become ghosts. Bring any of them back from the graveyard with one click.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "src/popup.html", "default_title": "Ghost Tabs", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "permissions": ["tabs", "storage", "alarms", "scripting", "favicon"],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "ghost-tab": { "suggested_key": { "default": "Alt+Shift+G" }, "description": "Turn this tab into a ghost" }
+  }
+}

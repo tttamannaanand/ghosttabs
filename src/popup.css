@@ -1,0 +1,31 @@
+body { width: 380px; padding: 14px; }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+header .title { flex: 1; min-width: 0; }
+h1 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+#summary { margin: 0; font-size: 12.5px; }
+.banner { background: var(--surface-2); border: 1px dashed var(--line); border-radius: var(--radius); padding: 8px 10px; font-size: 12.5px; margin-bottom: 8px; color: var(--ink-2); }
+
+.tabs { list-style: none; margin: 0; padding: 4px; max-height: 330px; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.tabs li { display: flex; align-items: center; gap: 9px; padding: 6px 6px; border-radius: 8px; }
+.tabs li:hover { background: var(--surface-2); }
+.tabs .name { flex: 1; min-width: 0; }
+.tabs .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.tabs .s { font-size: 11.5px; color: var(--ink-3); display: flex; align-items: center; gap: 6px; }
+.meter { display: inline-flex; gap: 2px; }
+.meter i { width: 6px; height: 6px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--accent); }
+.tabs li.st1 .fav { opacity: 0.7; filter: grayscale(0.5); }
+.tabs li.st2 .fav { opacity: 0.45; filter: grayscale(1); }
+.tabs li.st3 .fav { opacity: 0.25; filter: grayscale(1); }
+.tabs li.st3 .t, .tabs li.st2 .t { color: var(--ink-2); }
+.tabs li.safe .s { color: var(--good); }
+.tabs li.leaving { transition: opacity 0.4s, transform 0.4s; opacity: 0; transform: translateY(-8px); }
+
+.actions { margin: 10px 0; display: flex; justify-content: center; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px 10px; align-items: center; margin: 10px 0; font-size: 12.5px; color: var(--ink-2); }
+select { font: inherit; font-size: 12.5px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 5px 6px; width: 100%; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.small { font-size: 12px; margin: 8px 0 0; }
+kbd { font: inherit; font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; margin-right: 2px; }

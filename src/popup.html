@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghost Tabs</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <span id="logo" class="bob"></span>
+  <div class="title">
+    <h1>Ghost Tabs</h1>
+    <p id="summary" class="muted">…</p>
+  </div>
+  <button id="graveyard" class="btn">Graveyard</button>
+</header>
+
+<div id="paused" class="banner" hidden>Paused. Tabs won't fade until you resume.</div>
+
+<ul id="tabs" class="tabs" aria-label="Tabs in this window"></ul>
+
+<div class="actions">
+  <button id="ghostFaded" class="btn primary">👻 Ghost all fading tabs</button>
+</div>
+
+<details id="settings">
+  <summary>Settings</summary>
+  <div class="grid">
+    <label for="fadeAfter">Start fading after</label>
+    <select id="fadeAfter">
+      <option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+      <option value="60">1 hour</option><option value="120">2 hours</option>
+    </select>
+    <label for="ghostAfter">Ghost after</label>
+    <select id="ghostAfter">
+      <option value="60">1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option>
+      <option value="360">6 hours</option><option value="720">12 hours</option><option value="1440">1 day</option><option value="4320">3 days</option>
+    </select>
+    <label for="mode">When a tab becomes a ghost</label>
+    <select id="mode">
+      <option value="close">Save it and close it</option>
+      <option value="sleep">Just put it to sleep (frees memory, keeps the tab)</option>
+    </select>
+  </div>
+  <div class="row">
+    <button id="pause" class="btn"></button>
+    <button id="allow" class="btn">Always keep this site</button>
+  </div>
+  <p id="allowList" class="muted small"></p>
+  <p class="muted small">Shortcut: <kbd>⌥</kbd><kbd>⇧</kbd><kbd>G</kbd> turns the current tab into a ghost.</p>
+</details>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>
