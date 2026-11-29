@@ -78,3 +78,19 @@ test("countdowns and labels", () => {
   assert.equal(human(60 * 50), "2d");
   assert.equal(stripPrefix("◌◌ Title"), "Title");
 });
+
+test("yesterday is still 'Yesterday' the day after a clock change", () => {
+  const tz = process.env.TZ;
+  process.env.TZ = "America/New_York";
+  try {
+    // Clocks went forward on 8 Mar 2026 and back on 1 Nov 2026 in New York.
+    for (const [y, m, d] of [[2026, 2, 9], [2026, 10, 2]]) {
+      const now = new Date(y, m, d, 12).getTime();
+      const groups = groupByDay([{ ghostedAt: new Date(y, m, d - 1, 12).getTime() }], now);
+      assert.deepEqual(groups.map(([label]) => label), ["Yesterday"]);
+    }
+  } finally {
+    if (tz === undefined) delete process.env.TZ;
+    else process.env.TZ = tz;
+  }
+});

@@ -135,10 +135,14 @@ export function formatMB(mb) {
 /** Group ghosts into Today / Yesterday / dates, newest first. */
 export function groupByDay(ghosts, now = Date.now()) {
   const t0 = startOfDay(now);
+  // Step back one calendar day rather than 24h: around DST changes a day is 23 or 25 hours long.
+  const y = new Date(t0);
+  y.setDate(y.getDate() - 1);
+  const t1 = y.getTime();
   const groups = new Map();
   for (const g of [...ghosts].sort((a, b) => b.ghostedAt - a.ghostedAt)) {
     const d = startOfDay(g.ghostedAt);
-    const label = d === t0 ? "Today" : d === t0 - 86400000 ? "Yesterday" : new Date(d).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
+    const label = d === t0 ? "Today" : d === t1 ? "Yesterday" : new Date(d).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
     if (!groups.has(label)) groups.set(label, []);
     groups.get(label).push(g);
   }
