@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { DEFAULTS, groupByDay, human, makeGhost, protection, stage, stats, stripPrefix, untilNext } from "../src/core.js";
+import { DEFAULTS, groupByDay, hostOf, human, makeGhost, protection, stage, stats, stripPrefix, untilNext } from "../src/core.js";
 
 const s = { ...DEFAULTS, fadeAfter: 30, ghostAfter: 120 };
 
@@ -93,4 +93,22 @@ test("yesterday is still 'Yesterday' the day after a clock change", () => {
     if (tz === undefined) delete process.env.TZ;
     else process.env.TZ = tz;
   }
+});
+
+test("only web pages have a host", () => {
+  assert.equal(hostOf("https://www.example.com/a"), "example.com");
+  assert.equal(hostOf("http://localhost:3000/"), "localhost");
+  assert.equal(hostOf("chrome://newtab/"), "");
+  assert.equal(hostOf("chrome://extensions/"), "");
+  assert.equal(hostOf("file:///Users/me/notes.html"), "");
+  assert.equal(hostOf("not a url"), "");
+});
+
+test("idle new tabs are never the most haunted site", () => {
+  const now = new Date(2026, 11, 15, 15).getTime();
+  const counts = {};
+  const ghosts = [1, 2, 3].map((id) => makeGhost({ id, url: "chrome://newtab/", title: "New Tab" }, 200, now - id, counts));
+  ghosts.push(makeGhost({ id: 9, url: "https://a.com/", title: "A" }, 200, now, counts));
+  assert.equal(ghosts[0].host, "");
+  assert.equal(stats(ghosts, counts, now).mostHaunted, null);
 });

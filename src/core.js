@@ -28,9 +28,12 @@ export function opacity(st) {
   return [1, 0.7, 0.45, 0.25, 0.1][st] ?? 1;
 }
 
+/** The site a web page belongs to, or "" for anything that isn't a web page (chrome://, file://, about:). */
 export function hostOf(url) {
   try {
-    return new URL(url).hostname.replace(/^www\./, "");
+    const u = new URL(url);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+    return u.hostname.replace(/^www\./, "");
   } catch {
     return "";
   }
